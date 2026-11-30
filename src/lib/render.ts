@@ -201,6 +201,17 @@ function renderRichTextNode(
         )
     }
 
+    // Quote: used for callouts in posts ("Key point:", "Warning:", CTAs)
+    if (nodeType === 'blockquote') {
+        return React.createElement(
+            'blockquote',
+            { key },
+            content?.map((child, i) =>
+                renderRichTextNode(child, `${key}-${i}`),
+            ),
+        )
+    }
+
     // Unordered list
     if (nodeType === 'unordered-list') {
         return React.createElement(
