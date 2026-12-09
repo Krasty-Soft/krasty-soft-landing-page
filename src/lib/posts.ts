@@ -120,7 +120,7 @@ export async function getPostBySlug(slug: string) {
     content_type: CONTENT_TYPE_POST,
     "fields.slug": slug,
     limit: 1,
-    include: 1,
+    include: 2,
   });
 
   if (res && res.items.length > 0) {

@@ -1,4 +1,6 @@
 import React from 'react'
+import { LeadMagnetButton } from '@/components/lead-magnet/button'
+import { LEAD_MAGNET_TYPES, toLeadMagnet } from './lead-magnets'
 import { createSlug } from './util'
 
 type RichTextNode = {
@@ -253,6 +255,17 @@ function renderRichTextNode(
         const target = (node.data as any)?.target
         const fields = target?.fields
         const contentType = target?.sys?.contentType?.sys?.id
+
+        if (LEAD_MAGNET_TYPES.includes(contentType)) {
+            const magnet = toLeadMagnet(target)
+            return magnet
+                ? React.createElement(
+                      'div',
+                      { key, className: 'my-8' },
+                      React.createElement(LeadMagnetButton, { magnet }),
+                  )
+                : React.createElement(React.Fragment, { key })
+        }
 
         // Handle "summary" content type (used in overview)
         if (contentType === 'summary') {
