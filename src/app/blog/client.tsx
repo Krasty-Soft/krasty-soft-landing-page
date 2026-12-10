@@ -13,10 +13,13 @@ export function BlogClient({ posts }: { posts: Post[] }) {
 
     const allTags = Array.from(new Set(posts.flatMap(post => post.tags)))
 
+    // Article bodies aren't sent to the list page (they made the HTML huge),
+    // so search matches the title, the summary and the tags.
+    const query = searchQuery.trim().toLowerCase()
     const filteredPosts = posts.filter(post => {
-        const matchesSearch = searchQuery === '' ||
-            post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            post.content.toLowerCase().includes(searchQuery.toLowerCase())
+        const matchesSearch = query === '' ||
+            [post.title, post.seoDescription || '', ...post.tags]
+                .some(field => field.toLowerCase().includes(query))
 
         const matchesTag = selectedTag === null || post.tags.includes(selectedTag)
 
