@@ -212,6 +212,60 @@ function renderRichTextNode(
         )
     }
 
+    // Tables. The wrapper scrolls sideways so a wide table never widens the
+    // page on phones. A header row is a row made only of header cells.
+    if (nodeType === 'table') {
+        const rows = content || []
+        const isHeader = (row: RichTextNode) =>
+            (row.content || []).length > 0 &&
+            (row.content || []).every((c) => c.nodeType === 'table-header-cell')
+        const head = rows.length > 0 && isHeader(rows[0]) ? [rows[0]] : []
+        const body = rows.slice(head.length)
+        return React.createElement(
+            'div',
+            { key, className: 'table-wrap' },
+            React.createElement(
+                'table',
+                null,
+                head.length > 0 &&
+                    React.createElement(
+                        'thead',
+                        null,
+                        head.map((row, i) => renderRichTextNode(row, `${key}-h${i}`)),
+                    ),
+                React.createElement(
+                    'tbody',
+                    null,
+                    body.map((row, i) => renderRichTextNode(row, `${key}-b${i}`)),
+                ),
+            ),
+        )
+    }
+
+    if (nodeType === 'table-row') {
+        return React.createElement(
+            'tr',
+            { key },
+            content?.map((child, i) => renderRichTextNode(child, `${key}-${i}`)),
+        )
+    }
+
+    // Cells hold paragraphs; render their inline content directly so every
+    // cell doesn't get paragraph margins.
+    if (nodeType === 'table-cell' || nodeType === 'table-header-cell') {
+        return React.createElement(
+            nodeType === 'table-cell' ? 'td' : 'th',
+            { key },
+            content?.map((child, i) =>
+                child.nodeType === 'paragraph'
+                    ? child.content?.map((grandchild, j) =>
+                          renderRichTextNode(grandchild, `${key}-${i}-${j}`),
+                      )
+                    : renderRichTextNode(child, `${key}-${i}`),
+            ),
+        )
+    }
+
     // Unordered list
     if (nodeType === 'unordered-list') {
         return React.createElement(

@@ -293,6 +293,40 @@ html {
     margin: 1.5rem 0;
 }
 
+/* Tables in blog posts (see the table case in lib/render.ts). The wrapper
+   scrolls sideways on narrow screens instead of widening the page. */
+.prose .table-wrap {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    border: 1px solid var(--border-default);
+    border-radius: 0.5rem;
+}
+
+.prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.prose th,
+.prose td {
+    padding: 0.625rem 0.875rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border-default);
+}
+
+.prose th {
+    color: var(--text-primary);
+    font-weight: 600;
+    background-color: rgba(127, 127, 127, 0.08);
+}
+
+.prose tbody tr:last-child td {
+    border-bottom: none;
+}
+
 .max-w-none {
     max-width: none;
 }
