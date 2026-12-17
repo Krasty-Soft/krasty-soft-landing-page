@@ -22,9 +22,18 @@ export type AuditPage = AuditContent & {
   parent?: string;
   /** Name for the Service structured data */
   serviceName: string;
+  added?: string;
 };
 
-const META: Record<string, { label: string; parent?: string; serviceName: string }> = {
+type Meta = {
+  label: string;
+  parent?: string;
+  serviceName: string;
+  /** Publication date (YYYY-MM-DD) for the sitemap; pages without one went live 2026-11-20 */
+  added?: string;
+};
+
+const META: Record<string, Meta> = {
   "/code-audit": { label: "Code Audit", serviceName: "Code Audit Services" },
   "/application-security-audit": {
     label: "Application Security Audit",
@@ -44,6 +53,32 @@ const META: Record<string, { label: string; parent?: string; serviceName: string
   "/ai-agent-security-audit": {
     label: "AI Agent Security Audit",
     serviceName: "AI Agent Security Audit",
+  },
+  // Dec 2026 batch
+  "/llm-security-audit": {
+    label: "LLM Security Audit",
+    serviceName: "LLM Security Audit",
+    added: "2026-12-17",
+  },
+  "/ai-generated-code-audit": {
+    label: "AI-Generated Code Audit",
+    serviceName: "AI-Generated Code Audit",
+    added: "2026-12-17",
+  },
+  "/architecture-audit": {
+    label: "Software Architecture Audit",
+    serviceName: "Software Architecture Audit",
+    added: "2026-12-17",
+  },
+  "/database-audit": {
+    label: "Database Performance Audit",
+    serviceName: "Database Performance Audit",
+    added: "2026-12-17",
+  },
+  "/technical-due-diligence": {
+    label: "Technical Due Diligence",
+    serviceName: "Technical Due Diligence Services",
+    added: "2026-12-17",
   },
 };
 

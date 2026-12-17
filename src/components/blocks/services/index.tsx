@@ -1,13 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import {
+  ArrowRight,
+  Bot,
+  Briefcase,
   CodeXml,
   Cpu,
   Database,
+  FileCode2,
+  FileSearch,
+  MessageSquareText,
+  Network,
   PanelsTopLeft,
+  Plug,
   Settings,
+  ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
+import PAGES, { type NavigationItem } from "@/lib/navigation";
 import { IconCard, Section, TypingText } from "@/components/ui";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { InlineCta } from "@/components/blocks/inline-cta";
@@ -76,6 +87,67 @@ const SERVICES: Service[] = [
     Art: WindowsArt,
   },
 ];
+
+// The audit services come from the menu config, so a new audit page shows up
+// here as soon as it is in the menu (the SEO team asked for every service to
+// be on the home page). Sub-services stay on their parent page.
+const AUDIT_GROUP = "Audit & Security";
+const AUDIT_ICONS: Record<string, LucideIcon> = {
+  "code-audit": FileSearch,
+  "application-security-audit": ShieldCheck,
+  "api-security-audit": Plug,
+  "ai-agent-security-audit": Bot,
+  "llm-security-audit": MessageSquareText,
+  "ai-generated-code-audit": FileCode2,
+  "architecture-audit": Network,
+  "database-audit": Database,
+  "technical-due-diligence": Briefcase,
+};
+const AUDITS = ((PAGES.services ?? []) as NavigationItem[]).filter(
+  (item) => item.group === AUDIT_GROUP,
+);
+
+function AuditTile({ item }: { item: NavigationItem }) {
+  const Icon = AUDIT_ICONS[item.slug] ?? ShieldCheck;
+  return (
+    <li
+      className="group relative flex min-w-0 gap-4 rounded-xl border p-5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(229,6,6,0.45)]"
+      style={{
+        listStyle: "none",
+        borderColor: "var(--border-subtle)",
+        background: "linear-gradient(180deg, #121214 0%, #0d0d0f 100%)",
+      }}
+    >
+      <span
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-colors duration-200 group-hover:border-[rgba(229,6,6,0.45)] group-hover:text-[var(--brand-red)]"
+        style={{ borderColor: "var(--border-default)", backgroundColor: "#151517", color: "var(--text-secondary)" }}
+      >
+        <Icon size={21} strokeWidth={1.5} />
+      </span>
+      <div className="min-w-0">
+        <h4 className="mb-1.5 flex items-center gap-2 text-base font-semibold leading-snug">
+          {/* The link covers the whole tile (after:inset-0), so the tile is one target. */}
+          <Link
+            href={`/${item.slug}`}
+            className="after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:outline-none group-has-[a:focus-visible]:underline"
+            style={{ color: "var(--text-primary)" }}
+          >
+            {item.label}
+          </Link>
+          <ArrowRight
+            size={16}
+            aria-hidden="true"
+            className="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+            style={{ color: "var(--brand-red)" }}
+          />
+        </h4>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+          {item.description}
+        </p>
+      </div>
+    </li>
+  );
+}
 
 export const Services = ({
   cta,
@@ -161,6 +233,22 @@ export const Services = ({
               />
             ))}
           </ul>
+
+          {AUDITS.length > 0 && (
+            <div className="mt-14 md:mt-16">
+              <div className="mb-6 flex items-center gap-4">
+                <h3 className="shrink-0 text-xl font-semibold md:text-2xl" style={{ color: "var(--text-primary)" }}>
+                  Audit & Security
+                </h3>
+                <span aria-hidden="true" className="h-px flex-1" style={{ backgroundColor: "var(--border-subtle)" }} />
+              </div>
+              <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {AUDITS.map((item) => (
+                  <AuditTile key={item.slug} item={item} />
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         {cta && <InlineCta {...cta} />}

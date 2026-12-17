@@ -129,6 +129,36 @@ const PAGES: NavigationConfig = {
       description: "Prompt injection, tool permissions, memory and data leakage in LLM agents.",
       group: "Audit & Security",
     },
+    {
+      slug: "llm-security-audit",
+      label: "LLM Security Audit",
+      description: "Data access, user permissions, model providers and output reliability in LLM features.",
+      group: "Audit & Security",
+    },
+    {
+      slug: "ai-generated-code-audit",
+      label: "AI-Generated Code Audit",
+      description: "Security, architecture and maintainability of code written with AI coding tools.",
+      group: "Audit & Security",
+    },
+    {
+      slug: "architecture-audit",
+      label: "Software Architecture Audit",
+      description: "Module boundaries, scalability and resilience, with a roadmap for the next change.",
+      group: "Audit & Security",
+    },
+    {
+      slug: "database-audit",
+      label: "Database Performance Audit",
+      description: "Slow queries, indexes, locks and capacity, measured before and after each fix.",
+      group: "Audit & Security",
+    },
+    {
+      slug: "technical-due-diligence",
+      label: "Technical Due Diligence",
+      description: "Code, infrastructure and team review for investors and M&A, in business terms.",
+      group: "Audit & Security",
+    },
   ],
   technologies: [
     {

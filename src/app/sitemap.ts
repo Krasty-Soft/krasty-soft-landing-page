@@ -99,7 +99,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Audit service pages (web and mobile sub-services have flat URLs; only the menu nests them)
     ...AUDIT_PAGES.map((page) => ({
       url: `${BASE_URL}${page.path}`,
-      lastModified: AUDIT_LASTMOD,
+      lastModified: page.added ? new Date(page.added) : AUDIT_LASTMOD,
       changeFrequency: "monthly" as const,
       priority: page.parent ? 0.8 : 0.9,
     })),

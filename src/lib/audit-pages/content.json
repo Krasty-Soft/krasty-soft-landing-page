@@ -1471,5 +1471,1207 @@
     "text": "[Форма зворотного зв'язку]"
    }
   ]
+ },
+ {
+  "name": "LLM Security Audit",
+  "path": "/llm-security-audit",
+  "title": "LLM Security Assessment for AI Applications and Systems",
+  "description": "Comprehensive LLM security audit to assess sensitive data handling, model provider risks, and the security of AI-generated responses.",
+  "blocks": [
+   {
+    "type": "h1",
+    "text": "LLM Security Audit"
+   },
+   {
+    "type": "p",
+    "text": "A large language model inside your product reads private documents, answers customers and sometimes updates other systems. It does all of this through code your team wrote around the model, and that code decides what the model can see and what it can do."
+   },
+   {
+    "type": "p",
+    "text": "An LLM security audit from Krasty Soft checks that code. Senior engineers trace every data flow from its source to the final response, check which user roles can reach which data, and test what happens when the model gets an answer wrong. You receive a ranked list of findings with a fix for each one."
+   },
+   {
+    "type": "h2",
+    "text": "When You Need an LLM Security Audit and What Comes Next"
+   },
+   {
+    "type": "p",
+    "text": "Teams usually ask for a review at these moments:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "You are about to launch a chat assistant, a document Q&A feature or an AI search over customer data.",
+     "The feature uses retrieval over private documents, and you are not sure every user sees only their own.",
+     "An enterprise customer sends a security questionnaire about AI.",
+     "You plan to change the model provider or upgrade to a new model version.",
+     "Users have reported answers that were wrong, revealed something they should not have or ignored their permissions."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "After the audit you can make a clear decision. Some teams launch on schedule with a short list of fixes. Others put one risky capability behind human approval or narrow the data the model can reach. Sometimes the right answer is to delay the release until the critical findings are closed. Each of these choices is cheaper than finding the problem in production."
+   },
+   {
+    "type": "h2",
+    "text": "What We Assess During an LLM Security Assessment"
+   },
+   {
+    "type": "p",
+    "text": "An LLM security assessment follows the data. We start where text enters the system: a user message, an uploaded file, a page from your knowledge base or a result from a connected API. Then we follow it through retrieval, the prompt and the model provider to the response a user sees and any action it triggers."
+   },
+   {
+    "type": "p",
+    "text": "Along the way we answer three questions. Which roles can reach which data? What is the provider responsible for, and what remains your responsibility? Which important actions need a person to confirm them before they happen?"
+   },
+   {
+    "type": "h3",
+    "text": "Sensitive Data and User Permissions"
+   },
+   {
+    "type": "p",
+    "text": "Most LLM data leaks are permission bugs. Retrieval returns a document the user should never see, and the model summarises it. We check that every query to your vector store or search index is filtered by user roles and tenant before results enter the context, not after. In multi-tenant products we test tenant isolation directly: can one customer's question pull another customer's private documents into the answer?"
+   },
+   {
+    "type": "p",
+    "text": "We also review what you store: prompts, responses, embeddings and logs. Data retention rules often cover the main database but forget the conversation history, analytics events and debug logs that hold the same customer data."
+   },
+   {
+    "type": "h3",
+    "text": "Model Providers and Connected Systems"
+   },
+   {
+    "type": "p",
+    "text": "Every model provider has its own terms for data retention, training on inputs and regional processing. We check which settings you rely on, and whether your configuration matches what you promise customers about customer privacy."
+   },
+   {
+    "type": "p",
+    "text": "Next we review connected tools: CRMs, ticketing systems, databases and internal APIs the model can query or update. For each one we check the credentials it uses and whether their scope matches the feature. If the model plans steps and calls tools on its own, a dedicated [AI agent security audit](/ai-agent-security-audit) goes deeper into prompt injection and tool permissions."
+   },
+   {
+    "type": "h3",
+    "text": "Output Reliability and Human Oversight"
+   },
+   {
+    "type": "p",
+    "text": "A model can be wrong with full confidence. We look at how your system handles that: whether answers are grounded in retrieved records, what the model is told to do when the records are missing, and whether output quality is measured at all."
+   },
+   {
+    "type": "p",
+    "text": "For actions with real consequences, such as sending a message, changing a record or approving a refund, we check that human approval happens before the action, not after it. We also review oversight after launch: how bad answers are reported, who reviews them and how model updates are tested before they reach users."
+   },
+   {
+    "type": "h2",
+    "text": "Industries & Use Cases"
+   },
+   {
+    "type": "p",
+    "text": "We review LLM features in SaaS products, internal knowledge assistants, customer support bots and document workflows. The risk is highest where answers touch regulated data. In healthcare, every answer from an assistant that works over patient records is a disclosure. When we built a [HIPAA-compliant AI assistant for healthcare staff](/case-studies/hipaa-compliant-ai-assistant-for-healthcare), role limits and audit logging sat in the tool layer beneath the model, and every fact came from a record rather than from generation."
+   },
+   {
+    "type": "p",
+    "text": "In fintech, legal and HR products the concerns are similar: private documents, strict user roles and answers that people act on. In multi-tenant SaaS and ecommerce products one shared model serves many customers, so tenant isolation in retrieval comes first."
+   },
+   {
+    "type": "h2",
+    "text": "Our LLM Security Audit Process"
+   },
+   {
+    "type": "note",
+    "text": "[Інфографіка: етапи процесу]"
+   },
+   {
+    "type": "p",
+    "text": "The process is short and focused on findings your team can fix:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Scoping. We agree on the features, models, data sources and environments in scope.",
+     "Data flow mapping. We document every path from input to response, with the roles, data stores and providers along the way.",
+     "Review and testing. We read the code and configuration, then test permission boundaries and risky prompts in a safe environment.",
+     "Reporting. Each finding is tied to files and lines, rated by severity and paired with a fix.",
+     "Debrief and retest. We walk your team through the results and verify the fixes before release."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Review Your LLM Feature Before Launch"
+   },
+   {
+    "type": "p",
+    "text": "Tell us what your LLM app does, which data it can reach and when you plan to release it. You do not need to share confidential details at this stage. We will suggest a scope and send a fixed quote."
+   },
+   {
+    "type": "note",
+    "text": "[Button: Discuss My LLM App]"
+   },
+   {
+    "type": "h2",
+    "text": "What You Get from Our LLM Security Audit"
+   },
+   {
+    "type": "p",
+    "text": "At the end of the audit you have a clear picture of the risks and a plan to close them:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A map of the feature's data flows, from every input to every response and action.",
+     "A written report with each finding ranked by severity and tied to specific files and lines.",
+     "A recommended fix for every finding, with an estimate of the effort.",
+     "Release criteria: the issues that must be closed before launch and the ones that can wait.",
+     "Recommendations for oversight after launch, including how to test model updates.",
+     "A walkthrough session with your team and a retest of the fixes."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Explore Our Other Software Audit Services"
+   },
+   {
+    "type": "p",
+    "text": "An LLM review is often one part of a wider check. Choose the service that matches your main risk:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "[Code audit services](/code-audit): a full review of quality, architecture, security and performance when you need the whole picture.",
+     "[AI agent security audit](/ai-agent-security-audit): when the model plans steps and calls tools on its own.",
+     "[AI-generated code audit](/ai-generated-code-audit): when much of the product itself was written with AI coding tools.",
+     "[Application security audit](/application-security-audit): authentication, access control and data handling across the whole application.",
+     "[API audit](/api-security-audit): when your API serves partners, mobile apps or other services.",
+     "[Web application security audit](/web-application-security-audit): for the browser-based product around your LLM feature."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Get in touch for expert support"
+   },
+   {
+    "type": "note",
+    "text": "[Форма зворотного зв'язку]"
+   },
+   {
+    "type": "h2",
+    "text": "FAQ About LLM Security Audit"
+   },
+   {
+    "type": "p",
+    "text": "These are the questions teams ask most often before an LLM review."
+   },
+   {
+    "type": "h3",
+    "text": "Can you review an app that uses a third-party model?"
+   },
+   {
+    "type": "p",
+    "text": "Yes, that is the most common case. We do not test the provider's own infrastructure. We review how your app sends data to the provider, which settings you rely on for data retention, and what your code does with the response."
+   },
+   {
+    "type": "h3",
+    "text": "How does this differ from an AI agent audit?"
+   },
+   {
+    "type": "p",
+    "text": "An LLM security audit focuses on data: what the model can read, who sees the answer and how reliable that answer is. An AI agent audit focuses on actions: which tools an agent can call on its own and whether untrusted text can steer it. Many products need both, and we can combine them."
+   },
+   {
+    "type": "h3",
+    "text": "Do you need real customer conversations?"
+   },
+   {
+    "type": "p",
+    "text": "No. We work from code, configuration and test accounts. If logs would help to reproduce an issue, we ask for a redacted sample. We never need access to personal data to complete the audit."
+   },
+   {
+    "type": "h3",
+    "text": "Can we limit the review to one feature?"
+   },
+   {
+    "type": "p",
+    "text": "Yes. Many teams start with the feature closest to launch, such as a support assistant or a document search. We map its data flows end to end, so you also learn which shared components affect your other features."
+   },
+   {
+    "type": "h3",
+    "text": "When should we reassess after a model change?"
+   },
+   {
+    "type": "p",
+    "text": "Reassess whenever you change the model provider, move to a new model version, or change the retrieval setup or connected tools. A smaller check is usually enough: we rerun the test cases from the original audit and review what changed."
+   },
+   {
+    "type": "h2",
+    "text": "Get in Touch"
+   },
+   {
+    "type": "note",
+    "text": "[Форма зворотного зв'язку]"
+   }
+  ]
+ },
+ {
+  "name": "AI-Generated Code Audit",
+  "path": "/ai-generated-code-audit",
+  "title": "AI Code Security Audit for Software Engineering Teams",
+  "description": "Professional AI-generated code audit to identify security vulnerabilities, assess code quality, and improve software reliability and maintainability before deployment.",
+  "blocks": [
+   {
+    "type": "h1",
+    "text": "AI-Generated Code Audit"
+   },
+   {
+    "type": "p",
+    "text": "AI coding tools let a small team ship a working product in weeks. The code compiles, the demo runs and every screen looks finished. What nobody can tell from the demo is what the code does once real users, real data and real money arrive."
+   },
+   {
+    "type": "p",
+    "text": "An AI-generated code audit from Krasty Soft answers that question. Senior engineers read your repository by hand, find the problems AI tools tend to leave behind and rank them by what they would cost you. You get a clear list of release blockers and a plan for everything else."
+   },
+   {
+    "type": "h2",
+    "text": "When Do You Need an AI-Code Security Audit?"
+   },
+   {
+    "type": "p",
+    "text": "Teams usually come to us at one of these points:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "You built an MVP with Cursor, Claude Code, Lovable, Bolt or a similar tool, and real users are about to arrive.",
+     "A founder without an engineering background wrote most of the product with AI help, and now a developer is joining.",
+     "An outsourced team delivered quickly, and you cannot tell how much of the code anyone actually reviewed.",
+     "Investors or an enterprise customer have asked how the product is secured.",
+     "Every new feature breaks an old one, and changes take longer each week."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "In each case the audit supports one decision: is the product ready to launch, and is it ready to hand over to a team that will maintain it? If the answer is no, you learn exactly what stands in the way and how long it will take to fix. That turns MVP readiness from a feeling into a checklist."
+   },
+   {
+    "type": "h2",
+    "text": "What We Review in AI-Generated Code"
+   },
+   {
+    "type": "p",
+    "text": "An AI code security audit is one part of a wider look at the codebase. Security issues come first, but the same review shows whether the product can be developed further."
+   },
+   {
+    "type": "p",
+    "text": "AI tools generate code one prompt at a time, so the same logic often appears in several places with small differences. A fix in one copy leaves the bug alive in the others. Technical debt builds up faster than in hand-written projects, and tests, if they exist, often check that the code runs rather than that it is correct. Together these factors decide how reliable the product is today and how expensive every next change will be."
+   },
+   {
+    "type": "h3",
+    "text": "Code Quality and Maintainability"
+   },
+   {
+    "type": "p",
+    "text": "We assess readability, structure and consistency: whether the code follows one set of code conventions or several, whether names mean what they say and whether each business rule lives in one place. We map duplicate logic, dead code and files that have grown past the point where anyone can edit them safely."
+   },
+   {
+    "type": "p",
+    "text": "The goal is maintainability for the team that comes next. We show which parts are safe to build on and which need refactoring first."
+   },
+   {
+    "type": "h3",
+    "text": "Application Security and Third-Party Dependencies"
+   },
+   {
+    "type": "p",
+    "text": "This is where AI-generated code fails most often, and where the failure is invisible. The risk lives in what was never written: the authorization check that was skipped, the database policy that exists but permits everything, the API key that ended up in the frontend bundle."
+   },
+   {
+    "type": "p",
+    "text": "We review authentication, authorization, input handling, secrets and database access rules. We also check dependencies. AI tools add packages freely, sometimes outdated or abandoned ones with known vulnerabilities, and occasionally packages that do not exist at all, which an attacker can register under the same name."
+   },
+   {
+    "type": "h3",
+    "text": "Test Coverage and Architectural Consistency"
+   },
+   {
+    "type": "p",
+    "text": "We check what your tests actually protect. Many AI-generated test suites pass because they test mocks, not behaviour. We identify the critical flows that need regression tests before the next change, such as sign-up, payments and access to data."
+   },
+   {
+    "type": "p",
+    "text": "We also review whether the architecture holds together: one way to access data or three, one source of truth for each entity or several copies that drift apart. Inconsistency here is the reason every new feature breaks an old one."
+   },
+   {
+    "type": "h2",
+    "text": "Industries & Use Cases"
+   },
+   {
+    "type": "p",
+    "text": "We audit AI-built products in SaaS, healthcare, fintech and ecommerce, where a hidden flaw becomes a data leak or a billing error. A typical case is our [production readiness audit of an AI-generated SaaS](/case-studies/ai-generated-code-production-readiness-audit) built on Next.js and Supabase. In 11,580 lines of code we found 98 issues, and 82 of them were high or critical. The launch was postponed, the client kept us on for the beta-readiness work, and the product went to beta after the critical findings were closed."
+   },
+   {
+    "type": "p",
+    "text": "We also review vibe-coded prototypes before a founder decides whether to rebuild or continue, and codebases an agency built with heavy AI assistance before the client takes over code ownership."
+   },
+   {
+    "type": "h2",
+    "text": "Our AI-Generated Code Audit Process"
+   },
+   {
+    "type": "note",
+    "text": "[Інфографіка: етапи процесу]"
+   },
+   {
+    "type": "p",
+    "text": "We start by agreeing on the critical functions with you: the flows where a defect costs money, data or trust. Then we review the repository with those flows in mind and discuss the priorities with the product owner."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Scoping. We agree on your goals, the critical functions and the parts of the repository in scope.",
+     "Review. Senior engineers read the code by hand, supported by automated checks for dependencies and secrets.",
+     "Prioritisation. We discuss the findings with the product owner and agree on what must be fixed before release.",
+     "Reporting. Every finding is tied to files and lines, rated by severity and paired with a fix.",
+     "Debrief. We walk your team through the report and can verify the fixes."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Is Your AI-Generated Code Ready for Launch?"
+   },
+   {
+    "type": "p",
+    "text": "Tell us where the product is: a prototype, a private beta or a launch date already in the calendar. Let us know who built it and who will maintain it after release. We will suggest the right scope and send a fixed quote."
+   },
+   {
+    "type": "note",
+    "text": "[Button: Discuss My Codebase]"
+   },
+   {
+    "type": "h2",
+    "text": "What Our AI-Generated Code Audit Delivers"
+   },
+   {
+    "type": "p",
+    "text": "The report separates three kinds of work, so you know what to do first:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Release blockers: critical fixes required before launch, such as exposed data or broken access control.",
+     "Planned refactoring: duplicate logic, weak structure and technical debt to address over the next releases.",
+     "Handoff recommendations: what a new developer needs to know, where to start and which conventions to adopt."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Each finding is tied to a file and line, explained in plain language and paired with a fix. You also get a list of the regression tests worth writing first, and a walkthrough session for your team."
+   },
+   {
+    "type": "h2",
+    "text": "Explore Our Other Software Audit Services"
+   },
+   {
+    "type": "p",
+    "text": "If you already know where the main risk is, a focused audit may fit better:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "[Code audit services](/code-audit): a full review of an existing codebase, whoever wrote it.",
+     "[Application security audit](/application-security-audit): a deeper security review of authentication, access control and data handling.",
+     "[Architecture audit](/architecture-audit): when the main question is whether the system can grow.",
+     "[LLM security audit](/llm-security-audit): when the product contains AI features that work with private data.",
+     "[AI agent security audit](/ai-agent-security-audit): when your product runs agents that call tools on their own.",
+     "[Technical due diligence services](/technical-due-diligence): when an investor or buyer needs an independent view of the product."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Get in touch for expert support"
+   },
+   {
+    "type": "note",
+    "text": "[Форма зворотного зв'язку]"
+   },
+   {
+    "type": "h2",
+    "text": "FAQ About AI-Generated Code Audits"
+   },
+   {
+    "type": "p",
+    "text": "Founders ask us these questions most often before an audit of AI-generated code."
+   },
+   {
+    "type": "h3",
+    "text": "Do I need to identify every AI-written line?"
+   },
+   {
+    "type": "p",
+    "text": "No. We review the code as it is, whoever or whatever wrote it. It helps to know which tools were used and roughly how, because each tool leaves typical patterns, but you do not need to mark individual lines."
+   },
+   {
+    "type": "h3",
+    "text": "Can you review a vibe-coded prototype?"
+   },
+   {
+    "type": "p",
+    "text": "Yes. For an early prototype we focus on whether the foundation is worth keeping: the data model, authentication and the structure of the code. The answer helps you decide whether to continue building or rebuild before launch."
+   },
+   {
+    "type": "h3",
+    "text": "What if the repository has no tests?"
+   },
+   {
+    "type": "p",
+    "text": "That is common and does not block the audit. We list the critical flows that need regression tests first, and we can write those tests as a separate engagement."
+   },
+   {
+    "type": "h3",
+    "text": "Will the report help a new developer take over?"
+   },
+   {
+    "type": "p",
+    "text": "Yes. Developer handoff is one of the main reasons teams order this audit. The report explains how the code is organised, where the risky areas are and which conventions to follow, so a new developer starts with a map instead of guesswork."
+   },
+   {
+    "type": "h3",
+    "text": "Is refactoring included?"
+   },
+   {
+    "type": "p",
+    "text": "The audit itself is a review: we find, rank and explain the issues and recommend fixes. Refactoring is a separate step. Your team can do it, or we can, as we did for the client in the case above."
+   },
+   {
+    "type": "h2",
+    "text": "Get in Touch"
+   },
+   {
+    "type": "note",
+    "text": "[Форма зворотного зв'язку]"
+   }
+  ]
+ },
+ {
+  "name": "Software Architecture Audit",
+  "path": "/architecture-audit",
+  "title": "Software Architecture Audit for Scalability and Reliability",
+  "description": "Comprehensive software architecture audit to assess system design, identify structural weaknesses, and improve scalability and reliability.",
+  "blocks": [
+   {
+    "type": "h1",
+    "text": "Software Architecture Audit"
+   },
+   {
+    "type": "p",
+    "text": "Architecture decisions are made early, when the product is small and the plans are simple. Years later, those decisions set the pace of every release, the cost of every new integration and how much traffic the system can take before it fails."
+   },
+   {
+    "type": "p",
+    "text": "A software architecture audit from Krasty Soft shows how your system is really put together, where it will break first and what to change in which order. Senior engineers review the code, the infrastructure and the way components depend on each other, then turn the findings into a plan your team can act on."
+   },
+   {
+    "type": "h2",
+    "text": "When Does Your Business Need a Software Architecture Audit?"
+   },
+   {
+    "type": "p",
+    "text": "An architecture review pays off when the system starts to limit the business:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Traffic or data volume is growing, and response times grow with it.",
+     "An integration failure in one service takes down features that have nothing to do with it.",
+     "Releases need coordination across several teams, and small changes take weeks.",
+     "You plan a major change: a new market, a new product line, a move to the cloud or splitting the monolith.",
+     "The original developers have left, and nobody can explain why the system is built the way it is.",
+     "Legacy systems hold critical data, and every attempt to replace them stalls."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "In each of these cases the audit replaces guesses with evidence before you commit budget to a rewrite or a migration."
+   },
+   {
+    "type": "h2",
+    "text": "What We Assess During an Architecture Audit"
+   },
+   {
+    "type": "p",
+    "text": "An architecture audit looks at how components interact, not only at how each one is written. Those interactions decide how reliable the system is, how much each change costs and whether the system can support the business plan for the next two or three years."
+   },
+   {
+    "type": "p",
+    "text": "We review the code, the infrastructure and the deployment setup, and talk to the people who run them. Where architecture diagrams exist, we compare them with what is actually deployed."
+   },
+   {
+    "type": "h3",
+    "text": "System Design and Module Boundaries"
+   },
+   {
+    "type": "p",
+    "text": "We map the real system design: services, modules, databases, queues and the data that flows between them. Then we assess module boundaries. Good boundaries mean high cohesion inside a module and low coupling between modules, so one team can change its part without breaking another team's work."
+   },
+   {
+    "type": "p",
+    "text": "We look for the signs of weak boundaries: tables written by several services, circular dependencies, business rules split across layers and shared \"utility\" modules that everything depends on."
+   },
+   {
+    "type": "h3",
+    "text": "Scalability and Reliability"
+   },
+   {
+    "type": "p",
+    "text": "We find the parts that will fail first as load grows: long chains of synchronous calls, single instances of critical services, shared databases with no headroom and background jobs that compete for the same resources at peak time."
+   },
+   {
+    "type": "p",
+    "text": "We also assess resilience and availability: what happens when a dependency is slow or down, whether timeouts and retries are set sensibly, and whether the system degrades gracefully or fails as a whole. Where you have growth targets, we add capacity planning: how far the current setup can go and which change buys the most room."
+   },
+   {
+    "type": "h3",
+    "text": "Integrations and Service Dependencies"
+   },
+   {
+    "type": "p",
+    "text": "External integrations are where many production incidents start. We review payment, CRM, ERP and partner integrations, as well as the service dependencies inside your system. For each one we check error handling, retries, idempotency and what users see when it fails. We also check whether failures are visible, because an integration that fails silently does more damage than one that fails loudly."
+   },
+   {
+    "type": "p",
+    "text": "For APIs that partners or mobile apps depend on, a dedicated [API audit](/api-security-audit) adds a review of security and data exposure."
+   },
+   {
+    "type": "h2",
+    "text": "Industries & Use Cases"
+   },
+   {
+    "type": "p",
+    "text": "We review architecture in the industries we build for: SaaS, healthcare, fintech, ecommerce and logistics. Typical situations include a SaaS monolith that has to serve its first enterprise customers, a healthcare platform that must integrate with clinical systems over HL7 and FHIR, an ecommerce backend that slows down during sales peaks, and an operations platform built around legacy systems the business cannot switch off."
+   },
+   {
+    "type": "p",
+    "text": "We bring the experience of our own delivery work. For example, our team moved a [healthcare revenue cycle management platform](/case-studies/healthcare-revenue-cycle-management-platform) from Retool to React while it carried a daily clinical workload for more than 20 healthcare clients."
+   },
+   {
+    "type": "h2",
+    "text": "How We Conduct a Software Architecture Audit"
+   },
+   {
+    "type": "note",
+    "text": "[Інфографіка: етапи процесу]"
+   },
+   {
+    "type": "p",
+    "text": "We start from your goals, because the right architecture depends on what the business plans to do next. Then we analyse the current structure, discuss the constraints with your team and compare the options for modernisation."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Goals. We agree on the business plans, growth targets and known pain points the audit must address.",
+     "Analysis. We review the code, infrastructure, deployment and monitoring data to map the current structure.",
+     "Workshops. We discuss constraints with your team: budget, skills, deadlines and what cannot change.",
+     "Options. We compare modernisation options, with the trade-offs, risks and effort of each.",
+     "Roadmap. We deliver the findings and a migration roadmap, and walk your team through them."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Plan Your Next Architecture Change"
+   },
+   {
+    "type": "p",
+    "text": "Tell us what change you are planning, what load you expect and where the current system holds you back. We will suggest the scope of the review and send a fixed quote."
+   },
+   {
+    "type": "note",
+    "text": "[Button: Discuss My Software Architecture]"
+   },
+   {
+    "type": "h2",
+    "text": "What You Get from Our Software Architecture Audit"
+   },
+   {
+    "type": "p",
+    "text": "The audit gives you an evidence-based foundation for architecture decisions:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A map of the current system, its components and their dependencies.",
+     "A list of structural weaknesses ranked by risk to the business, with the technical debt that matters separated from the debt that can wait.",
+     "Modernisation options compared by risk, effort, dependencies and order of changes, so you can choose with the trade-offs in view.",
+     "A migration roadmap in which each step delivers value on its own, instead of one long rewrite.",
+     "A walkthrough session with your team and stakeholders."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Explore Our Other Software Audit Services"
+   },
+   {
+    "type": "p",
+    "text": "Architecture problems often show up as symptoms in other areas. These audits go deeper into one of them:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "[Code audit services](/code-audit): a full review of quality, security and performance across the codebase.",
+     "[Database performance audit](/database-audit): when the database is the bottleneck.",
+     "[API audit](/api-security-audit): security and reliability of the APIs that partners and apps depend on.",
+     "[Application security audit](/application-security-audit): authentication, access control and data protection.",
+     "[AI-generated code audit](/ai-generated-code-audit): when the product was built mainly with AI coding tools.",
+     "[Technical due diligence services](/technical-due-diligence): when an investor or buyer needs an independent assessment."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Get in touch for expert support"
+   },
+   {
+    "type": "note",
+    "text": "[Форма зворотного зв'язку]"
+   },
+   {
+    "type": "h2",
+    "text": "FAQ About Software Architecture Audits"
+   },
+   {
+    "type": "p",
+    "text": "These are the questions CTOs and founders ask most often before an architecture review."
+   },
+   {
+    "type": "h3",
+    "text": "Can you review a system without diagrams?"
+   },
+   {
+    "type": "p",
+    "text": "Yes. Most systems we review have outdated diagrams or none at all. We reconstruct the architecture from the code, the infrastructure configuration and conversations with your team, and you receive up-to-date diagrams as part of the result."
+   },
+   {
+    "type": "h3",
+    "text": "Does a monolith need to be split up?"
+   },
+   {
+    "type": "p",
+    "text": "Not necessarily. A well-structured monolith is often cheaper to run and change than a set of microservices. We recommend splitting only where it solves a specific problem, such as independent scaling or independent releases for separate teams."
+   },
+   {
+    "type": "h3",
+    "text": "Can we focus on one integration?"
+   },
+   {
+    "type": "p",
+    "text": "Yes. If one integration causes most of your incidents, we can review it in depth: the code on both sides, error handling, retries and monitoring. We will also point out where the problem comes from the wider architecture."
+   },
+   {
+    "type": "h3",
+    "text": "How much time will our engineers need?"
+   },
+   {
+    "type": "p",
+    "text": "Usually a few hours in total: a kickoff, one or two workshops and the final walkthrough. We work from the code and documentation and ask focused questions, so the review does not stop development."
+   },
+   {
+    "type": "h3",
+    "text": "Can the review inform a migration plan?"
+   },
+   {
+    "type": "p",
+    "text": "Yes, that is one of its main uses. The result includes a migration roadmap with the order of changes, dependencies and risks, which you can use to plan the work and the budget."
+   },
+   {
+    "type": "h2",
+    "text": "Get in Touch"
+   },
+   {
+    "type": "note",
+    "text": "[Форма зворотного зв'язку]"
+   }
+  ]
+ },
+ {
+  "name": "Database Performance Audit",
+  "path": "/database-audit",
+  "title": "Database Performance Audit for High-Load Applications",
+  "description": "We provide database performance audit services to detect inefficient queries, assess indexing and data access patterns, and optimize database performance.",
+  "blocks": [
+   {
+    "type": "h1",
+    "text": "Database Performance Audit"
+   },
+   {
+    "type": "p",
+    "text": "When an application slows down, the database is usually the first suspect, and it is often the right one. A query that returns instantly for a thousand customers can take seconds for a hundred thousand, and then the whole product feels slow."
+   },
+   {
+    "type": "p",
+    "text": "A database performance audit from Krasty Soft finds out what is slowing your system down and why. We measure first, then trace each delay to a specific query, index, schema decision or setting, and give you a ranked plan of fixes with the expected effect of each one."
+   },
+   {
+    "type": "h2",
+    "text": "When Do You Need a Database Performance Audit?"
+   },
+   {
+    "type": "p",
+    "text": "These are the typical signs that the database needs attention:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Pages and API calls slow down under load, and query latency spikes at peak traffic.",
+     "Response times are unstable: the same request is fast in the morning and slow in the evening.",
+     "Database costs keep rising, and a bigger server only helps for a while.",
+     "Timeouts, deadlocks or connection errors appear in the logs during busy hours.",
+     "Reports and background jobs slow down everything else while they run.",
+     "Data growth is fast, and you are not sure the current schema will cope with the next year."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "What Is Included in a Database Performance Audit?"
+   },
+   {
+    "type": "p",
+    "text": "We run the audit as a database and application performance assessment, because a database rarely slows down on its own. How the application queries it, how the data is structured and how the load arrives all play a part."
+   },
+   {
+    "type": "p",
+    "text": "A missing index can turn a simple query into a full table scan. A loop in application code can send a thousand queries where one would do. A schema that worked for ten customers can fail for ten thousand. We review all three sides together."
+   },
+   {
+    "type": "h3",
+    "text": "Query Performance and Index Usage"
+   },
+   {
+    "type": "p",
+    "text": "We find the slow queries that cost the most in total, not only the slowest single ones. For each of them we read the execution plans to see why it is slow: full scans, a poor join order, missing or unused indexes, sorting on disk."
+   },
+   {
+    "type": "p",
+    "text": "We review index usage across the database. Missing indexes slow down reads, while unused and duplicate ones add write overhead to every insert and update. We also look for N+1 patterns and ORM-generated queries that fetch far more data than the page needs."
+   },
+   {
+    "type": "h3",
+    "text": "Database Schema and Data Growth"
+   },
+   {
+    "type": "p",
+    "text": "We assess schema design against how the data is really used: data types, normalisation, large tables without partitioning and JSON columns doing the job of proper tables. We look at data growth trends and estimate which tables and queries will become a problem first."
+   },
+   {
+    "type": "p",
+    "text": "We also check maintenance: archiving, vacuuming or its equivalent, statistics updates and how migrations are applied to large tables."
+   },
+   {
+    "type": "h3",
+    "text": "Resource Usage, Concurrency, and Scalability"
+   },
+   {
+    "type": "p",
+    "text": "We analyse CPU, disk and memory pressure, cache hit rates and throughput under typical and peak workload patterns. Concurrency problems often hide here: lock waits, long transactions that block others and background jobs competing with user traffic."
+   },
+   {
+    "type": "p",
+    "text": "We check connection pooling and connection limits, read replicas and caching, and how the system will scale as load grows, whether through query fixes, configuration or changes to the architecture."
+   },
+   {
+    "type": "h2",
+    "text": "Industries & Use Cases"
+   },
+   {
+    "type": "p",
+    "text": "Database performance matters most where data volume grows every day. Typical cases are SaaS analytics dashboards that aggregate millions of events, ecommerce catalogs and checkout during sales peaks, fintech systems with heavy transaction tables, healthcare platforms with growing records and audit logs, and logistics and inventory systems that sync data from many sources. Most of the platforms we build run on PostgreSQL, so we know where it slows down as data grows."
+   },
+   {
+    "type": "h2",
+    "text": "Our Database Performance Audit Process"
+   },
+   {
+    "type": "note",
+    "text": "[Інфографіка: етапи процесу]"
+   },
+   {
+    "type": "p",
+    "text": "Measurement comes first, so every recommendation can be checked:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Observation period. We choose a period that covers typical and peak load, and collect database metrics, slow query logs and application traces.",
+     "Correlation. We match database metrics with application response times to separate database problems from delays elsewhere.",
+     "Analysis. We review queries, execution plans, indexes, schema and configuration.",
+     "Prioritisation. We rank fixes by effect and effort, starting with the changes that help most for the least work.",
+     "Report and walkthrough. We present the findings to your team and can measure the results after the changes."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Find Out What Is Slowing Down Your Application"
+   },
+   {
+    "type": "p",
+    "text": "Tell us which operations slow down, when it happens and which database your team uses. Even a rough description helps us suggest the right scope and send a fixed quote."
+   },
+   {
+    "type": "note",
+    "text": "[Button: Discuss Database Performance]"
+   },
+   {
+    "type": "h2",
+    "text": "What You Get from Our Database Performance Audit"
+   },
+   {
+    "type": "p",
+    "text": "You receive a clear explanation of what slows your system down and a plan to fix it:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Baseline metrics for key queries and endpoints, recorded before any changes.",
+     "The causes of the delays, each traced to a query, index, schema decision or setting.",
+     "Prioritised recommendations with expected impact and effort.",
+     "The metrics to watch after each change, so you can compare them with the baseline.",
+     "A walkthrough session with your developers."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Explore Our Other Software Audit Services"
+   },
+   {
+    "type": "p",
+    "text": "A slow database often points to wider issues. Choose a focused audit if you need to look further:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "[Code audit services](/code-audit): a full review of the codebase, including performance on hot paths.",
+     "[Architecture audit](/architecture-audit): when the problem is in how services and data are structured.",
+     "[API audit](/api-security-audit): security and reliability of the endpoints that run your queries.",
+     "[Web application security audit](/web-application-security-audit): when the same app also needs a security review.",
+     "[Technical due diligence services](/technical-due-diligence): when an investor needs to know whether the system will scale."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Get in touch for expert support"
+   },
+   {
+    "type": "note",
+    "text": "[Форма зворотного зв'язку]"
+   },
+   {
+    "type": "h2",
+    "text": "FAQ About Database Performance Audits"
+   },
+   {
+    "type": "p",
+    "text": "These are the questions teams ask most often before a database review."
+   },
+   {
+    "type": "h3",
+    "text": "Which database engines do you support?"
+   },
+   {
+    "type": "p",
+    "text": "Most of our work is with PostgreSQL, including managed services such as Amazon RDS and Supabase. We also review MongoDB, as well as Redis and Elasticsearch when they serve as a cache or search next to the main database. If you use another engine, tell us and we will confirm whether we can cover it."
+   },
+   {
+    "type": "h3",
+    "text": "Can you work from historical metrics?"
+   },
+   {
+    "type": "p",
+    "text": "Yes. If you already collect metrics and slow query logs, we start from them, which shortens the observation period. If there is little history, we help you set up collection before the analysis begins."
+   },
+   {
+    "type": "h3",
+    "text": "Will the review interrupt production?"
+   },
+   {
+    "type": "p",
+    "text": "No. We work with read-only access, monitoring data and query statistics. Any load tests run in a staging environment or at times agreed with your team."
+   },
+   {
+    "type": "h3",
+    "text": "What if the delay is outside the database?"
+   },
+   {
+    "type": "p",
+    "text": "We will tell you. Because we match database metrics with application response times, we can see when the delay is in application code, an external API or the network. The report then points to the real cause."
+   },
+   {
+    "type": "h3",
+    "text": "How do we verify improvements?"
+   },
+   {
+    "type": "p",
+    "text": "Compare the new numbers with the baseline recorded during the audit, under the same load. For each recommendation we name the metrics that should change. Typical ones are query execution time at p95 and p99, application response time for the affected endpoints, and throughput in transactions per second. We also track database CPU usage, lock wait times and deadlocks, and replication lag where it applies. This shows the effect of every change, and we can also run the comparison for you."
+   },
+   {
+    "type": "h2",
+    "text": "Get in Touch"
+   },
+   {
+    "type": "note",
+    "text": "[Форма зворотного зв'язку]"
+   }
+  ]
+ },
+ {
+  "name": "Technical Due Diligence Services",
+  "path": "/technical-due-diligence",
+  "title": "Technology Due Diligence for M&A and Investments",
+  "description": "Professional technical due diligence services to assess software quality, technical debt, scalability, and investment risks before mergers and acquisitions.",
+  "blocks": [
+   {
+    "type": "h1",
+    "text": "Technical Due Diligence Services"
+   },
+   {
+    "type": "p",
+    "text": "Before an investment or an acquisition, the financials get a close look. The technology often gets a demo and a few slides. Yet the product, the infrastructure and the team behind them decide how much the business will cost to run and to grow once the deal closes."
+   },
+   {
+    "type": "p",
+    "text": "Krasty Soft provides tech due diligence services for investors, buyers and founders. Senior engineers review the code, architecture, infrastructure and engineering practices of the company, and translate what they find into business terms: the risks, costs and timelines that belong in your investment case."
+   },
+   {
+    "type": "h2",
+    "text": "When Do You Need Technical Due Diligence Services?"
+   },
+   {
+    "type": "p",
+    "text": "Technical due diligence services help whenever a decision depends on the real state of a technology product:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Venture capital funds need to know whether a startup's product can support the growth in its plan.",
+     "Private equity firms need to estimate how much investment a platform needs before it can scale or integrate with other companies in the portfolio.",
+     "Corporate buyers need a buy-side review of an acquisition target before they sign.",
+     "Founders want to find and fix weak spots before investors look, so that fundraising moves faster.",
+     "Leadership teams preparing a merger need to know how two technology stacks will fit together."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "In every case the question is the same: does the technology support the assumptions behind the deal, and what will it cost if it does not?"
+   },
+   {
+    "type": "p",
+    "text": "The timing matters too. A review at the term sheet stage leaves room to adjust the price, add conditions to the deal or plan the first months after closing. A review after signing can only tell you what you have already bought."
+   },
+   {
+    "type": "h2",
+    "text": "What We Evaluate as Part of Technology Due Diligence"
+   },
+   {
+    "type": "p",
+    "text": "Technology due diligence connects technical facts to the deal. The state of the product, the infrastructure and the team affects the investment case directly: how much it costs to keep the product running, how fast the roadmap can be delivered and how much capital the plan really needs."
+   },
+   {
+    "type": "p",
+    "text": "We focus on the technology side of the deal and work alongside your financial and legal advisors. Every finding is written so that a partner without an engineering background can see what it means for the valuation and the plan."
+   },
+   {
+    "type": "h3",
+    "text": "Product Quality, Architecture, and Scalability"
+   },
+   {
+    "type": "p",
+    "text": "We review the codebase and the architecture: how the system is structured, how well it is written and tested, and whether it can handle the growth the business plan expects. We check the security basics and how customer data is protected, because a breach after closing becomes the buyer's problem."
+   },
+   {
+    "type": "p",
+    "text": "The question behind every check is whether the product roadmap is realistic on this foundation, or whether a large part of it needs a rebuild first. A roadmap that assumes new features every quarter means little if each release already takes twice as long as planned. We also check how the product is monitored in production, because an outage that nobody notices for hours is a risk to revenue as well as to reputation."
+   },
+   {
+    "type": "h3",
+    "text": "Infrastructure Costs and Technical Debt"
+   },
+   {
+    "type": "p",
+    "text": "We review hosting, cloud spend, third-party services and licences, and estimate how operating costs will change as the business grows. A product that is cheap to run at today's scale can become expensive at the scale in the plan."
+   },
+   {
+    "type": "p",
+    "text": "We also measure technical debt in money and time: which parts slow development, which will need rework soon and what that rework will cost. This turns vague concerns into numbers you can reflect in capital requirements and in the price."
+   },
+   {
+    "type": "p",
+    "text": "We also check what the company really owns: licences for the components it uses, open-source obligations, and whether key services run on accounts held by the founders personally rather than by the company."
+   },
+   {
+    "type": "h3",
+    "text": "Engineering Processes and Team Capabilities"
+   },
+   {
+    "type": "p",
+    "text": "We assess engineering maturity: how code is reviewed, tested and released, how incidents are handled and how knowledge is documented. We also compare the team's structure and skills with what the roadmap requires."
+   },
+   {
+    "type": "p",
+    "text": "A key part of this is key person risk. If only one engineer understands the billing system or holds the production credentials, the value of the business depends on that person staying after the deal. We name these dependencies and suggest how to reduce them. We also look at hiring and retention: how long it takes to replace an engineer, how much of the work depends on contractors and whether the knowledge stays inside the company."
+   },
+   {
+    "type": "h2",
+    "text": "Industries & Use Cases"
+   },
+   {
+    "type": "p",
+    "text": "We review technology companies in the industries we know from our own delivery work: SaaS, healthcare, fintech, ecommerce and AI products. Each of them carries its own risks. Healthcare platforms must protect patient data and integrate with clinical systems. Fintech products carry payment and compliance obligations. AI products depend on model providers, prompts and data rights that may not transfer with the company. For them we also check how much of the value sits in the company's own code and data, and how much in a third-party model that a competitor can use just as easily."
+   },
+   {
+    "type": "p",
+    "text": "We shape the review around the deal. For a venture fund looking at a seed or Series A startup, the focus is on whether the product can grow with the plan. For a strategic buyer, a buy-side review adds integration costs and overlap with the existing stack. For founders, a readiness review comes before they open a data room."
+   },
+   {
+    "type": "p",
+    "text": "Products built largely with AI coding tools need extra attention. They often look finished but hide gaps in security and structure, as our [production readiness audit of an AI-generated SaaS](/case-studies/ai-generated-code-production-readiness-audit) showed: 98 findings in 11,580 lines of code."
+   },
+   {
+    "type": "h2",
+    "text": "Our Technical Due Diligence Process"
+   },
+   {
+    "type": "note",
+    "text": "[Інфографіка: етапи процесу]"
+   },
+   {
+    "type": "p",
+    "text": "Due diligence runs on a deal timeline, so the process is built for speed and confidentiality:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Questions and scope. We agree on the investment team's key questions, the deal timeline and the scope of the review.",
+     "Data room review. We study the documentation, architecture materials, code access and metrics provided by the company.",
+     "Team sessions. We meet the company's technical leaders and engineers to test our findings and close evidence gaps.",
+     "Analysis. We assess the risks and estimate their impact on costs, timelines and the product roadmap.",
+     "Presentation. We present the conclusions to your team and answer follow-up questions."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "We agree on the reporting format at the start, so the results arrive in the form your investment committee expects."
+   },
+   {
+    "type": "h2",
+    "text": "Understand the Technology Risks Before You Invest"
+   },
+   {
+    "type": "p",
+    "text": "Tell us about the type of deal, the timeline and the questions your investment team needs answered. There is no need to share confidential details at this stage. We will propose a scope and a fixed quote that fit the deal timeline."
+   },
+   {
+    "type": "note",
+    "text": "[Button: Discuss My Deal]"
+   },
+   {
+    "type": "h2",
+    "text": "What You Get from Our Technology Due Diligence Services"
+   },
+   {
+    "type": "p",
+    "text": "Our technology due diligence services end with documents your investment team can use directly:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "An executive summary for investors: the main findings, the overall risk level and what they mean for the deal.",
+     "A risk register with each technology risk rated by severity, likelihood and business impact.",
+     "Cost assumptions: expected operating costs, the investment needed to reduce technical debt and the capital requirements of the product roadmap.",
+     "Questions to clarify before closing: the evidence gaps and the points to raise with the company's management.",
+     "Post-close priorities: what to fix or change in the first months after the deal.",
+     "A detailed technical appendix for your technical advisors."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "The executive summary fits on a few pages, while the appendix holds the evidence behind each conclusion, so both the investment committee and the engineers get what they need."
+   },
+   {
+    "type": "h2",
+    "text": "Explore Our Other Software Audit Services"
+   },
+   {
+    "type": "p",
+    "text": "Sometimes a full due diligence is more than you need. These audits answer narrower questions:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "[Code audit services](/code-audit): an in-depth review of a single codebase, without the investment analysis.",
+     "[Architecture audit](/architecture-audit): whether the system can support a growth or migration plan.",
+     "[Application security audit](/application-security-audit): a deep security check when security is the main concern.",
+     "[Database performance audit](/database-audit): when performance at scale is the main question.",
+     "[AI-generated code audit](/ai-generated-code-audit): for products built mainly with AI coding tools.",
+     "[API audit](/api-security-audit): for products whose value depends on APIs used by partners and customers."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Get in touch for expert support"
+   },
+   {
+    "type": "note",
+    "text": "[Форма зворотного зв'язку]"
+   },
+   {
+    "type": "h2",
+    "text": "FAQ About Technical Due Diligence Services"
+   },
+   {
+    "type": "p",
+    "text": "These are the questions investors and founders ask most often before a technical review."
+   },
+   {
+    "type": "h3",
+    "text": "Can you work with limited data room access?"
+   },
+   {
+    "type": "p",
+    "text": "Yes. Access is often limited early in a deal. We start with documentation and interviews, state clearly which conclusions rest on limited evidence and list what we need to confirm them. When code access opens up, we deepen the review."
+   },
+   {
+    "type": "h3",
+    "text": "How do you handle confidential deal materials?"
+   },
+   {
+    "type": "p",
+    "text": "We sign an NDA before we receive any materials, and only the engineers working on the review have access to them. We work inside the data room where possible and delete our copies of the materials at the end of the engagement on request."
+   },
+   {
+    "type": "h3",
+    "text": "Can founders prepare before fundraising?"
+   },
+   {
+    "type": "p",
+    "text": "Yes. A pre-fundraising review shows founders what investors are likely to find, with time to fix the critical issues first. It also helps prepare clear answers and documentation for the data room."
+   },
+   {
+    "type": "h3",
+    "text": "What if the target has a small engineering team?"
+   },
+   {
+    "type": "p",
+    "text": "That is common for startups. We pay particular attention to key person risk and documentation, and estimate how the team needs to grow to deliver the roadmap."
+   },
+   {
+    "type": "h3",
+    "text": "Can you brief our investment committee?"
+   },
+   {
+    "type": "p",
+    "text": "Yes. We can present the executive summary to your investment committee and answer technical questions in business terms. Partners often ask about the risks that could change the price, and we prepare for those questions in advance."
+   },
+   {
+    "type": "h2",
+    "text": "Get in Touch"
+   },
+   {
+    "type": "note",
+    "text": "[Форма зворотного зв'язку]"
+   }
+  ]
  }
 ]
